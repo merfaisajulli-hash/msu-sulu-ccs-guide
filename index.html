@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSU-Sulu Academic Guide</title>
+<meta name="theme-color" content="#7a1f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academic Guide">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--m:#6b1a1f;--md:#4a1015;--g:#e5b94f;--bg:#f4f1f2;--ln:#e4dde0;--ink:#2a1d20;--mut:#6f6266}
+body{margin:0;font-family:-apple-system,Roboto,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+header{background:var(--m);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 16px;border-bottom:4px solid var(--g)}
+header h1{margin:0;font:700 1.6rem/1.15 Georgia,"Times New Roman",serif}
+header small{display:block;margin-top:4px;color:#f0d9a0;font-size:.82rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.seg{display:flex;gap:4px;background:#e8e1e3;border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:12px;font-size:1rem;font-weight:700;border:0;border-radius:11px;background:transparent;color:var(--m)}
+.seg button.on{background:var(--m);color:#fff}
+#hint{padding:36px 10px;font:1.1rem Georgia,serif;color:var(--mut)}
+.hero{display:flex;align-items:center;gap:18px;background:var(--md);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.rw{position:relative;width:112px;height:112px;flex:none}.ring{width:112px;height:112px}
+.rt{fill:none;stroke:rgba(255,255,255,.16);stroke-width:10}
+.rf{fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .6s}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc b{font:700 1.6rem Georgia,serif}.rc span{font-size:.7rem;color:#f0d9a0}
+.hs{flex:1}.hs div{margin-bottom:8px}.hs small{display:block;color:#f0d9a0;font-size:.75rem}
+.hs b{font:700 1.9rem/1.05 Georgia,serif}.hs p{margin:0;font-size:.8rem;color:#e8d8da}
+.row{display:flex;gap:8px;margin-bottom:14px}
+.row select{flex:1;padding:12px;font-size:16px;border-radius:12px;border:1px solid var(--ln);background:#fff;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px}
+.card.done{border-left-color:#2e8b57}.card.fail{border-left-color:#c0392b}
+.top{display:flex;justify-content:space-between;align-items:center}
+.code{font-weight:800;color:var(--m);font-size:.95rem}
+.u{background:#f6ecd0;color:#6b4e00;border-radius:20px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.ti{font:600 1.05rem/1.3 Georgia,serif;margin:6px 0 4px}
+.card small{color:var(--mut)}.w{color:#b35900;font-size:.85rem;margin-top:6px}.f{color:#c0392b;font-size:.85rem;margin-top:6px}
+.g{font-size:.85rem;color:var(--mut);margin-top:6px;font-style:italic}
+.r2{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #f0eaec}
+.r2 label{display:flex;align-items:center;gap:10px;font-weight:600}
+.r2 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;border:2px solid #b9aeb1;border-radius:50%;background:#fff;display:grid;place-items:center}
+.r2 input[type=checkbox]:checked{background:#2e8b57;border-color:#2e8b57}
+.r2 input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:16px;font-weight:700}
+.r2 input[type=number]{width:100px;padding:10px;font-size:16px;text-align:center;border:1px solid var(--ln);border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.stats div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 6px;text-align:center;font-size:.75rem;color:var(--mut)}
+.stats b{display:block;font:700 1.6rem Georgia,serif;color:var(--m)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;padding:16px 4px 14px;border:0;border-top:3px solid transparent;margin-top:-1px;background:none;color:var(--mut);font-size:.9rem;font-weight:700}
+.tabs .on{color:var(--m);border-top-color:var(--g)}
+.btn{padding:11px 16px;border:0;border-radius:12px;background:var(--m);color:#fff;font-size:1rem;font-weight:600;margin:8px 6px 0 0}
+.btn.g{background:#efe7e9;color:var(--m);margin-top:0;padding:8px 12px;font-size:.85rem;font-style:normal}
+#t-adm input{width:100%;padding:11px;font-size:16px;border:1px solid var(--ln);border-radius:10px;margin-top:8px}
+.a-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #f0eaec;font-size:.9rem}
+.a-row span:last-child{white-space:nowrap}
+details ul{padding-left:18px;font-size:.9rem;margin:8px 0 0}summary{font-weight:700}
+.note{font-size:.8rem;color:var(--mut);text-align:center;line-height:1.45}
+#reset{display:block;margin:12px auto;background:none;border:0;color:var(--m);font-size:1rem;padding:10px}
+</style>
+</head>
+<body>
+<header><h1>Academic Guide</h1><small>MSU-Sulu, College of Computing Studies</small></header>
+<main>
+<div class="seg"><button data-p="BSIT">BSIT</button><button data-p="BSCS">BSCS</button></div>
+<p id="hint" class="note">Choose your program to begin.</p>
+<div id="app" hidden>
+ <div class="tabs"><button data-t="sub">Subjects</button><button data-t="sum">Summary</button><button data-t="adm">Admin</button></div>
+ <div class="row" id="ysrow">
+  <select id="y"><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option></select>
+  <select id="s"><option value="1">1st Semester</option><option value="2">2nd Semester</option></select>
+ </div>
+ <div id="t-sub">
+  <div class="hero">
+   <div class="rw"><svg class="ring" viewBox="0 0 120 120"><circle class="rt" cx="60" cy="60" r="52"/><circle id="rg" class="rf" cx="60" cy="60" r="52"/></svg>
+   <div class="rc"><b id="pct">0%</b><span>complete</span></div></div>
+   <div class="hs"><div><small>Overall GPA</small><b id="gpa">--</b></div><div><small>Semester GPA</small><b id="sgpa">--</b></div><p id="ut"></p></div>
+  </div>
+  <span id="fill" hidden></span>
+  <div id="list"></div>
+  <p class="note">Grades use the 1.0 (best) to 5.0 scale. Records are saved on this phone only.</p>
+  <button id="reset">Reset all records</button>
+ </div>
+ <div id="t-sum" hidden></div>
+ <div id="t-adm" hidden></div>
+</div>
+<p class="note">Check subjects against your official curriculum before relying on this app.</p>
+</main>
+<script>
+// Each semester is a list of "code|title|units|prerequisites (separated by ;)".
+const P=a=>a.map(x=>{const[c,t,u,p]=x.split("|");return{c,t,u:+u,p:p?p.split(";"):[]}});
+const D={
+BSIT:[
+["GEC101|Understanding the Self|3|","GEC102|Purposive Communication|3|","MAT104|Discrete Structure|3|","GEC104|Math in the Modern World|3|","CCC100|Fundamentals of Computing|3|","CCC101|Computer Programming 1|3|","PED011|PATHFit 1: Movement Competency Training|2|","NST001|National Service Training Program 1|3|"],
+["GEC103|The Contemporary World|3|","GEC105|Readings in Philippine History|3|","GEC106|Art Appreciation|3|","FPE101|Fundamentals of Peace Education|3|","MAT051|Calculus 1|5|","CCC102|Computer Programming 2|3|CCC101","PED012|PATHFit 2: Exercise-based Fitness Activity|2|PED011","NST002|National Service Training Program 2|3|NST001"],
+["GEC107|Ethics|3|","GEC108|Science, Technology, and Society|3|","LANG ELECT|Foreign Language|3|","MAT061|Calculus 2|5|MAT051","CCC121|Data Structures and Algorithms|3|CCC102","ITE131|Computer Architecture and Operating Systems|3|","PED013|PATHFit 3: Individual-Dual Sports, Rec'l, Trad'l Game|2|PED012"],
+["GEC100|Life and Works of Rizal|3|","ITE114|Numerical Linear Algebra and Matrix Theory|3|MAT104;CCC101","STT071|Probability and Statistical Inference|2|CCC102","STT071.1|Probability and Statistical Inference Lab|1|CCC102","ITE125|Intro to Human-Computer Interaction|3|CCC102","ITE132|Fundamentals of Computer Networks|3|ITE131","CCC151|Information Management|3|CCC121","PED014|PATHFit 4: Team Sports, Outdoor and Adventure Activity|2|PED013"],
+["GEC110|History of Filipino Muslims and the Indigenous Peoples of MINSUPALA|3|","GEC120|Wika at Kultura sa Mapayapang Lipunan|3|","(code?)|Advance Databases|3|ITE132","ISY108|Requirements Engineering|3|CCC151","CCC181|Application Dev't and Emerging Technologies|3|CCC151","ITE191/ITE198|CAPSTONE 1 / Research Method|3|ITE132;CCC151","ITD100|Data Warehousing and Data Mining (Technical Elective 1)|3|ITE132;CCC151"],
+["GEC130|Ekokritisismo at Pagpapahalaga sa Kalikasan|3|","ITE153|Intro to A.I. and Expert Systems|3|CCC121","ITE182|Systems Integration, Admin and Maintenance|3|CCC151","ITE193|Special Topics in IT|3|ITE133/ITE152","ITE192/ITE199|CAPSTONE 2 / Thesis|3|ITE191/ITE198","ITD101|Distributed Databases (Technical Elective 2)|3|ITE132;CCC151","ITD104|Database Security, Admin and Management (Technical Elective 3)|3|ITE132;CCC151"],
+["ENT101|Startup Essentials: Fundamentals of Innovation-Driven Entrepreneurship|3|","ITE183|Web Systems and Technologies|3|CCC181","ITE184|Social, Legal and Professional Issues in Computing|3|GEC107","ITE185|Information Assurance|3|CCC151","HAL101|Fundamentals of Halal|3|","ITD110|NoSQL Databases (Technical Elective 4)|3|ITE132;CCC151","ITD112|Data Visualization Techniques (Technical Elective 5)|3|ITE132;CCC151"],
+["ITE197|On-the-Job Training (486 hours)|6|ITE191/ITE198"]
+],
+BSCS:[
+["GE-ELECT ES|Environmental Science|3|","GE-MMW|Mathematics in the Modern World|3|","GE-AA|Art Appreciation|3|","CC 1/L|Introduction to Computing|3|","CC 2/L|Computer Programming 1|3|","GE-PH|Readings in Philippine History|3|","PATH Fit 1|Movement Enhancement|2|","NSTP1|ROTC/CWTS 1|3|"],
+["GE-UTS|Understanding the Self|3|","GE-CW|The Contemporary World|3|","GE-PC|Purposive Communication|3|","CC 3/L|Computer Programming 2|3|CC 2/L","CS 1/L|Discrete Structures 1|3|CC 1/L","GE-STS|Science, Technology and Society|3|","PATH Fit 2|Fitness Exercises|2|PATH Fit 1","NSTP2|ROTC/CWTS 2|3|NSTP1"],
+["GE-ET|Ethics|3|","IER|Intensive English Review|3|","GE-EM|The Entrepreneurial Mind|3|","CC 4/L|Data Structures and Algorithms|3|CC 3/L;CS 1/L","CS 2/L|Object-Oriented Programming|3|CC 3/L","CS 3|Discrete Structure 2|3|CS 1/L","PATH Fit 3|Dance and Sports|2|PATH Fit 1","ELEC/L|Fundamentals in Electronics|3|GE-MMW"],
+["MATH ELEC|Math Elective|3|GE-MMW","GE-LWR|The Life and Works of Rizal|3|GE-PH","GE-PS|Palawan Studies|3|","CC 5/L|Information Management|3|CC 3/L;CC 4/L","CS 4/L|Architecture and Organization|3|CC 1/L;CC 4/L","CS 6|Algorithms and Complexity|3|CC 4/L;CS 3","CS 5|Automata Theory and Formal Language|3|CS 3","PATH Fit 4|Recreation|2|PATH Fit 1"],
+["GE-MDS|Mathematics for Data Science|3|","CC 6/L|Application Development and Emerging Technologies|3|CC 3/L;CS 2/L","CS 7/L|Networks and Communications|3|CC 4/L;CS 4/L","CS 8/L|Computational Science|3|CS 5","CS 9/L|Advanced Database Systems|3|CS 5;CS 2/L","CS 10/L|Programming Languages|3|CS 6","CS E1/L|CS Elective 1|3|3rd yr. standing"],
+["CS 11/L|Software Engineering 1|3|CC 6/L;CS 2/L;CC 5/L","CS 12/L|Web Systems and Technologies|3|CS 2/L;CC 6/L","CS 13/L|Information Assurance and Security|3|CC 5/L","CS 14/L|Digital Image Processing|3|CC 4/L;CS 6","CS 15/L|Human Computer Interaction|3|CC 6/L;CS 4/L","Thesis 1|Proposal Writing|2|ELEC/L;CS 8/L","CS E2/L|CS Elective 2|3|3rd yr. standing"],
+["CS 16/L|Operating Systems|3|CS 3;CS 4/L","CS 17/L|Software Engineering 2|3|CS 11/L","CS 18/L|Intelligent Systems|3|CS 6;CS 15/L","CS 19|Social Issues and Professional Practice|3|CC 5/L;CC 6/L","Thesis 2|Data Gathering and Writing|2|Thesis 1","CS E3|CS Elective 3|3|4th yr. standing"],
+["Thesis 3|Thesis Writing and Colloquium|2|Thesis 2","CS 20|Practicum (300 hrs.)|6|70% of total units completed"]
+]};
+for(const k in D)D[k]=D[k].map(P);
+const KEY="msuGuide2",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={p:null,y:1,s:1,r:{},add:[],del:[],ed:{},pass:3,pin:"1234"},T="sub",unlocked=false,editKey=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rk=c=>S.p+":"+c,rec=c=>S.r[rk(c)]||{done:false,grade:""};
+const setRec=(c,o)=>{S.r[rk(c)]=Object.assign(rec(c),o);save()};
+
+// Curriculum = built-in data + the changes made on the Admin tab.
+function sems(){
+  const o=D[S.p].map(l=>l.filter(x=>!S.del.includes(rk(x.c))).map(x=>({...x,...(S.ed[rk(x.c)]||{})})));
+  S.add.filter(x=>x.P===S.p).forEach(x=>o[(x.y-1)*2+x.s-1].push(x));
+  return o;
+}
+const all=()=>sems().flat(),cur=()=>sems()[(S.y-1)*2+S.s-1];
+const done=x=>{const r=rec(x.c);return r.done&&!(parseFloat(r.grade)>S.pass)};
+const gpa=l=>{let p=0,u=0;l.forEach(x=>{const g=parseFloat(rec(x.c).grade);if(g>=1&&g<=5){p+=g*x.u;u+=x.u}});return u?(p/u).toFixed(2):"--"};
+const units=l=>l.reduce((a,x)=>a+x.u,0);
+
+function show(){
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.p));
+  $("app").hidden=!S.p;$("hint").hidden=!!S.p;
+  if(!S.p)return;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===T));
+  ["sub","sum","adm"].forEach(t=>$("t-"+t).hidden=t!==T);
+  $("ysrow").hidden=T==="sum";
+  $("y").value=S.y;$("s").value=S.s;
+  list();sum();summary();admin();
+}
+function list(){
+  const codes=all().map(x=>x.c),box=$("list");box.innerHTML="";
+  cur().forEach(x=>{
+    const r=rec(x.c),failed=parseFloat(r.grade)>S.pass;
+    const miss=x.p.filter(p=>codes.includes(p)&&!rec(p).done);
+    const d=document.createElement("div");
+    d.className="card"+(failed?" fail":r.done?" done":"");
+    d.innerHTML=`<div class="top"><span class="code">${esc(x.c)}</span><span class="u">${x.u} units</span></div><div class="ti">${esc(x.t)}</div><small>Prerequisite: ${x.p.length?esc(x.p.join(", ")):"None"}</small>`
+      +(x.g?`<div class="g">${esc(x.g)}</div>`:"")
+      +(miss.length&&!r.done?`<div class="w">⚠ Finish first: ${esc(miss.join(", "))}</div>`:"")
+      +(failed?`<div class="f">Grade is above ${S.pass} (not passed)</div>`:"")
+      +`<div class="r2"><label><input type="checkbox" data-c="${esc(x.c)}" ${r.done?"checked":""}>Completed</label>
+      <input type="number" inputmode="decimal" step="0.25" min="1" max="5" placeholder="Grade" data-g="${esc(x.c)}" value="${esc(r.grade)}"></div>`;
+    box.appendChild(d);
+  });
+}
+function sum(){
+  const a=all(),t=units(a),d=units(a.filter(done)),pc=t?Math.round(d/t*100):0;
+  $("sgpa").textContent=gpa(cur());$("gpa").textContent=gpa(a);
+  $("pct").textContent=pc+"%";$("fill").style.width=pc+"%";$("rg").style.strokeDashoffset=326.7*(1-pc/100);
+  $("ut").textContent=d+" of "+t+" units completed";
+}
+function summary(){
+  const a=all(),dn=a.filter(done),rm=a.filter(x=>!done(x));
+  const li=(l,g)=>l.map(x=>`<li>${esc(x.c)} – ${esc(x.t)} (${x.u})${g?" · "+(esc(rec(x.c).grade)||"no grade"):""}</li>`).join("")||"<li>None yet</li>";
+  const sg=sems().map((l,i)=>`<li>Year ${(i>>1)+1}, Semester ${i%2+1}: ${gpa(l)}</li>`).join("");
+  $("t-sum").innerHTML=`<div class="stats"><div><b>${dn.length}</b>Completed</div><div><b>${rm.length}</b>Remaining</div><div><b>${gpa(a)}</b>Overall GPA</div></div>
+  <div class="stats" style="margin-top:8px"><div><b>${units(dn)}</b>Units completed</div><div><b>${units(rm)}</b>Units remaining</div></div>
+  <details class="card"><summary>Semester GPA</summary><ul>${sg}</ul></details>
+  <details class="card"><summary>Completed subjects (${dn.length})</summary><ul>${li(dn,1)}</ul></details>
+  <details class="card"><summary>Remaining subjects (${rm.length})</summary><ul>${li(rm)}</ul></details>`;
+}
+function admin(){
+  const el=$("t-adm");
+  if(!unlocked){
+    el.innerHTML=`<div class="card"><b>Admin sign-in</b><p class="note">For authorized personnel. The starting PIN is 1234. Change it after you sign in.</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn" id="unlock">Unlock</button><div class="f" id="pm"></div></div>`;
+    return;
+  }
+  const L=cur(),e=editKey&&L.find(x=>x.c===editKey);
+  el.innerHTML=`<div class="card"><b>${S.p}, Year ${S.y}, Semester ${S.s}</b>`
+  +(L.map(x=>`<div class="a-row"><span>${esc(x.c)} – ${esc(x.t)}</span><span><button class="btn g" data-e="${esc(x.c)}">Edit</button><button class="btn g" data-d="${esc(x.c)}">Delete</button></span></div>`).join("")||"<p class='note'>No subjects.</p>")+`</div>
+  <div class="card"><b>${e?"Edit subject":"Add a subject to this semester"}</b>
+  <input id="ac" placeholder="Course code" value="${e?esc(e.c):""}" ${e?"disabled":""}>
+  <input id="at" placeholder="Subject title" value="${e?esc(e.t):""}">
+  <input id="au" type="number" inputmode="numeric" placeholder="Units" value="${e?e.u:""}">
+  <input id="ap" placeholder="Prerequisites, separated by commas" value="${e?esc(e.p.join(", ")):""}">
+  <input id="ag" placeholder="Subject guide (short description)" value="${e?esc(e.g||""):""}">
+  <button class="btn" id="saveSub">Save subject</button>${e?'<button class="btn g" id="cancel">Cancel</button>':""}<div class="f" id="am"></div></div>
+  <div class="card"><b>Grading rule</b><p class="note">Highest passing grade (1.0 is best, 5.0 is lowest).</p>
+  <input id="pg" type="number" step="0.25" min="1" max="5" value="${S.pass}"><button class="btn" id="savePass">Save rule</button>
+  <b style="display:block;margin-top:14px">Change PIN</b>
+  <input id="np" type="password" inputmode="numeric" placeholder="New PIN (4 or more digits)"><button class="btn" id="savePin">Save PIN</button>
+  <p class="note">This prototype keeps the PIN on this phone only. It is not real security.</p></div>
+  <button class="btn g" id="lock">Lock admin</button>`;
+}
+
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{S.p=b.dataset.p;editKey=null;save();show()});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{T=b.dataset.t;show()});
+$("y").onchange=e=>{S.y=+e.target.value;editKey=null;save();show()};
+$("s").onchange=e=>{S.s=+e.target.value;editKey=null;save();show()};
+$("list").addEventListener("change",e=>{
+  if(e.target.dataset.c){setRec(e.target.dataset.c,{done:e.target.checked});list();sum()}
+  else if(e.target.dataset.g)list();
+});
+$("list").addEventListener("input",e=>{if(e.target.dataset.g){setRec(e.target.dataset.g,{grade:e.target.value});sum()}});
+$("reset").onclick=()=>{if(confirm("Delete all saved grades and completed marks?")){S.r={};save();show()}};
+$("t-adm").addEventListener("click",ev=>{
+  const t=ev.target,id=t.id,v=n=>$(n).value.trim();
+  if(id==="unlock"){if($("pin").value===S.pin){unlocked=true;admin()}else $("pm").textContent="Wrong PIN."}
+  else if(id==="lock"){unlocked=false;editKey=null;admin()}
+  else if(t.dataset.e){editKey=t.dataset.e;admin()}
+  else if(id==="cancel"){editKey=null;admin()}
+  else if(t.dataset.d){
+    const c=t.dataset.d;
+    if(confirm("Delete "+c+" from the curriculum?")){
+      const x=cur().find(z=>z.c===c);
+      if(x&&x.add)S.add=S.add.filter(z=>!(z.P===S.p&&z.c===c));else S.del.push(rk(c));
+      editKey=null;save();show();
+    }
+  }
+  else if(id==="saveSub"){
+    const c=editKey||v("ac"),ti=v("at"),u=+v("au"),g=v("ag"),p=v("ap").split(/[;,]/).map(z=>z.trim()).filter(Boolean);
+    if(!c||!ti||!(u>0)){$("am").textContent="Enter a course code, a title and the units.";return}
+    if(editKey){
+      const x=cur().find(z=>z.c===editKey);
+      if(x.add)Object.assign(S.add.find(z=>z.P===S.p&&z.c===editKey),{t:ti,u,p,g});
+      else S.ed[rk(editKey)]={t:ti,u,p,g};
+    }else{
+      if(all().some(z=>z.c===c)){$("am").textContent="That course code already exists.";return}
+      S.add.push({P:S.p,y:S.y,s:S.s,c,t:ti,u,p,g,add:1});
+    }
+    editKey=null;save();show();
+  }
+  else if(id==="savePass"){const n=parseFloat(v("pg"));if(n>=1&&n<=5){S.pass=n;save();show()}else $("am").textContent="Enter a grade from 1.0 to 5.0."}
+  else if(id==="savePin"){const n=v("np");if(/^\d{4,}$/.test(n)){S.pin=n;save();$("np").value="";t.textContent="Saved"}else t.textContent="Use 4+ digits"}
+});
+show();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
